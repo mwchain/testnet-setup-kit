@@ -13,6 +13,7 @@ if [ ! -f validator.key.env ]; then
 fi
 ../image/get-binaries.sh mc-reth mc-node mc-proposer mc-challenger cannon kona-host cast
 docker compose build
+../image/move-old-data.sh nila-validator mindchain-validator mindchain-validator:local
 if $SYNC_ONLY; then
   docker compose up -d mc-reth mc-node
   echo "Your node is syncing (no proposer, no challenger). Check on it with: ./status.sh"

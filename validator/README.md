@@ -1,4 +1,4 @@
-# Run a NILA validator
+# Run a MindChain validator
 
 A validator helps keep the chain honest and earns NILA for it. You do two things:
 
@@ -38,8 +38,8 @@ Just want to read the chain? Use the [node](../node) instead. It needs no money 
    **Important:** your RPC plan must include the **debug API**. Without it your validator cannot defend
    itself. `./check.sh` tells you if it is missing.
 4. **A new wallet** used only for this validator (make one in MetaMask). Keep its private key safe.
-5. **100,000 NILA plus a little extra for fees** in that wallet, on the NILA chain. The faucet gives only
-   20 NILA, so ask the NILA team for test NILA.
+5. **100,000 NILA plus a little extra for fees** in that wallet, on the MindChain. The faucet gives only
+   20 NILA, so ask the MindChain team for test NILA.
 6. **About 0.05 Sepolia ETH** in the same wallet (claim bonds and fees). Free from any Sepolia faucet.
 
 ## Set it up
