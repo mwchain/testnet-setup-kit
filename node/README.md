@@ -7,8 +7,8 @@ money and no key. Your node checks every block itself, so you do not have to tru
 
 ## Before you start
 
-1. **A Linux server** (a rented cloud server is fine): 4 CPU cores, 16 GB memory, 100 GB fast disk.
-2. **Docker.** Check with `docker --version`. If it is missing, on Ubuntu run:
+1. **A Linux server** (a rented cloud server is fine): 4 CPU cores, 16 GB memory, 100 GB fast disk. It must be a 64-bit Intel/AMD machine (x86_64). Tested on Ubuntu 22.04; other common Linux systems (Debian, Fedora and similar) should work too. ARM servers, including Apple chips, are not supported.
+2. **Docker.** Check with `docker --version`. If it is missing, run:
    ```
    curl -fsSL https://get.docker.com | sh
    sudo usermod -aG docker $USER
