@@ -1,0 +1,48 @@
+{
+  "genesis": {
+    "l1": {
+      "hash": "0x6f8dbb6edc0f3b1b47ec56b9bcf3015d94acdd6c0bbda6ff2faf55d7e6bba417",
+      "number": 12307392
+    },
+    "l2": {
+      "hash": "0xd87bccc6cbcd2c3e3feec7c3b8a5f4e39e78865878d2140c42796ff724422a66",
+      "number": 0
+    },
+    "l2_time": 1796887999,
+    "system_config": {
+      "batcherAddr": "0xa1bc5572f0763394e77bab7ee7cb6415c3d0b493",
+      "overhead": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "scalar": "0x010000000000000000000000000000000000000000000000000c3c9d00000558",
+      "gasLimit": 60000000,
+      "eip1559Params": "0x0000000000000000",
+      "operatorFeeParams": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "minBaseFee": 0,
+      "daFootprintGasScalar": 0
+    }
+  },
+  "block_time": 2,
+  "max_sequencer_drift": 600,
+  "seq_window_size": 3600,
+  "channel_timeout": 300,
+  "l1_chain_id": 11155111,
+  "l2_chain_id": 2727,
+  "regolith_time": 0,
+  "canyon_time": 0,
+  "delta_time": 0,
+  "ecotone_time": 0,
+  "fjord_time": 0,
+  "granite_time": 0,
+  "holocene_time": 0,
+  "isthmus_time": 0,
+  "jovian_time": 0,
+  "karst_time": 0,
+  "batch_inbox_address": "0x00fa5248a6dcb98790bd28aaa3d6f6368a4b7fe2",
+  "deposit_contract_address": "0xf5146a93bb710de5699908b595dcf6b8d0c4a526",
+  "l1_system_config_address": "0xc3a5eac1dc7aee3619c7f7f541decd5ba2b3db57",
+  "chain_op_config": {
+    "eip1559Elasticity": 6,
+    "eip1559Denominator": 50,
+    "eip1559DenominatorCanyon": 250
+  }
+}
+

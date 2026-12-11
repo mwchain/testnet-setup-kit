@@ -1,0 +1,62 @@
+# NILA validator: your own node (mc-reth + mc-node) plus mc-proposer and mc-challenger.
+# Only the proposer and the challenger get your key.
+name: nila-validator
+
+x-service: &service
+  image: ${KIT_IMAGE}
+  restart: unless-stopped
+  env_file: [validator.env]
+  stop_grace_period: 2m
+  logging:
+    driver: json-file
+    options: { max-size: "50m", max-file: "5" }
+
+services:
+  mc-reth:
+    <<: *service
+    command: ["reth"]
+    volumes: ["../chain:/chain:ro", "shared:/data/shared", "reth-data:/data/reth"]
+    # Only the RPC is published. Your node dials out to the network, so no P2P port is needed.
+    ports: ["127.0.0.1:8545:8545"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -m 5 -X POST -H 'content-type: application/json' --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_blockNumber\",\"params\":[]}' http://127.0.0.1:8545 | grep -q result"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  mc-node:
+    <<: *service
+    command: ["node"]
+    depends_on: { mc-reth: { condition: service_healthy } }
+    volumes: ["../chain:/chain:ro", "shared:/data/shared:ro", "node-data:/data/node"]
+    environment:
+      OP_NODE_P2P_DISCOVERY_PATH: /data/node/opnode_discovery_db
+      OP_NODE_P2P_PEERSTORE_PATH: /data/node/opnode_peerstore_db
+    ports: ["127.0.0.1:8547:8547"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -m 5 -X POST -H 'content-type: application/json' --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"optimism_syncStatus\",\"params\":[]}' http://127.0.0.1:8547 | grep -q result"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  mc-proposer:
+    <<: *service
+    command: ["proposer"]
+    env_file: [validator.env, validator.key.env]
+    depends_on: { mc-node: { condition: service_healthy } }
+    volumes: ["../chain:/chain:ro"]
+
+  mc-challenger:
+    <<: *service
+    command: ["challenger"]
+    env_file: [validator.env, validator.key.env]
+    depends_on: { mc-node: { condition: service_healthy } }
+    volumes: ["../chain:/chain:ro", "challenger-data:/data/challenger"]
+
+volumes:
+  shared:
+  reth-data:
+  node-data:
+  challenger-data:

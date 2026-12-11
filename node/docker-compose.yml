@@ -1,0 +1,46 @@
+# NILA node: your own copy of the chain (mc-reth + mc-node) and your own RPC on port 8545.
+name: nila-node
+
+x-service: &service
+  image: ${KIT_IMAGE}
+  restart: unless-stopped
+  env_file: [node.env]
+  stop_grace_period: 2m
+  logging:
+    driver: json-file
+    options: { max-size: "50m", max-file: "5" }
+
+services:
+  mc-reth:
+    <<: *service
+    command: ["reth"]
+    volumes: ["../chain:/chain:ro", "shared:/data/shared", "reth-data:/data/reth"]
+    # Only the RPC is published. Your node dials out to the network, so no P2P port is needed.
+    ports: ["${RPC_BIND:-127.0.0.1}:8545:8545"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -m 5 -X POST -H 'content-type: application/json' --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_blockNumber\",\"params\":[]}' http://127.0.0.1:8545 | grep -q result"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  mc-node:
+    <<: *service
+    command: ["node"]
+    depends_on: { mc-reth: { condition: service_healthy } }
+    volumes: ["../chain:/chain:ro", "shared:/data/shared:ro", "node-data:/data/node"]
+    environment:
+      OP_NODE_P2P_DISCOVERY_PATH: /data/node/opnode_discovery_db
+      OP_NODE_P2P_PEERSTORE_PATH: /data/node/opnode_peerstore_db
+    ports: ["127.0.0.1:8547:8547"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -m 5 -X POST -H 'content-type: application/json' --data '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"optimism_syncStatus\",\"params\":[]}' http://127.0.0.1:8547 | grep -q result"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  shared:
+  reth-data:
+  node-data:

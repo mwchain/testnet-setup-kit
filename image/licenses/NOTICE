@@ -1,0 +1,120 @@
+Mind Chain: third-party notices
+================================
+
+Mind Chain (github.com/mwchain/mwchain) is licensed under the MIT License, see LICENSE.
+It is built on open-source software. This file lists what it contains or links, under which license,
+and what that means for whoever receives the source or the binaries. The full license texts are in the
+license files named below; this file does not replace them.
+
+If you receive Mind Chain binaries or Docker images, you may ask for the complete corresponding source
+(this repository at the same commit, and github.com/mwchain/mw-geth at the version in go.mod).
+
+
+1. Optimism / OP Stack  (MIT)
+-----------------------------
+Mind Chain is derived from the Optimism monorepo (OP Stack): mc-node, mc-batcher, mc-proposer,
+mc-challenger, mc-deployer (releases/mc-deployer-v0.8.1), cannon (releases/cannon-v1.6.0),
+packages/contracts-bedrock and related packages.
+  Copyright 2020-2025 Optimism. MIT. The notice is kept in LICENSE and in cannon/LICENSE,
+  mc-node/LICENSE and packages/contracts-bedrock/book/LICENSE.
+
+
+2. go-ethereum, through mw-geth  (LGPL-3.0 library, GPL-3.0 for cmd/)
+---------------------------------------------------------------------
+go.mod replaces github.com/ethereum/go-ethereum with github.com/mwchain/mw-geth v0.1.1 (a fork of
+Optimism's op-geth, which is a fork of go-ethereum). Copyright The go-ethereum Authors.
+  - Everything outside cmd/ is LGPL-3.0 (COPYING.LESSER in mw-geth).
+  - cmd/ (the geth program and its helper packages) is GPL-3.0 (COPYING in mw-geth).
+
+What Mind Chain does with it:
+  - The Go programs (mc-node, mc-batcher, mc-proposer, mc-challenger, mc-dispute-mon, mc-deployer,
+    cannon, reward-bot) are built from this source and statically link the LGPL-3.0 library
+    (9 go-ethereum packages in cannon, 22 in reward-bot, 72 to 74 in mc-deployer, mc-challenger and
+    mc-dispute-mon, 88 in mc-node, mc-batcher and mc-proposer). None of them links any cmd/ (GPL)
+    package.
+  - Obligations that follow from the LGPL-3.0 for anyone who passes these programs on: pass on the
+    license text, keep the notices, make the source of the program and of mw-geth available so the
+    program can be rebuilt with a modified library, and do not forbid modification or reverse
+    engineering for that purpose. Changes to mw-geth itself stay LGPL-3.0.
+  - GPL-3.0 code: the end-to-end test helper mc-e2e/e2eutils/geth/geth.go (and its copies under
+    releases/) imports go-ethereum/cmd/utils. It is test-only and is not part of any program
+    listed above. Do not build or ship the mc-e2e tests as a product without applying the GPL-3.0.
+  - mc-service/testlog is LGPL-3.0 (go-ethereum derived, see mc-service/testlog/LICENSE).
+  - mc-e2e/actions/helpers/engineapi/precompiles.go carries a go-ethereum authors header.
+
+
+3. Reth and the Rust crates  (MIT OR Apache-2.0)
+------------------------------------------------
+  - rust/mc-reth is the Mind Chain execution client, built on Reth (Paradigm) through the OP Labs
+    patch fork. It uses github.com/mwchain/reth (tag v2.6.0-1) as a dependency.
+    Copyright (c) 2022-2026 Reth Contributors: rust/mc-reth/LICENSE-MIT, rust/mc-reth/LICENSE-APACHE.
+  - rust/kona: MIT, Copyright 2023 kona contributors (rust/kona/LICENSE.md).
+    rust/kona/sp1: code derived from OP-Succinct (Succinct Labs, MIT) and revm-precompile; their notices are
+    in rust/kona/sp1/LICENSE-THIRD-PARTY.
+  - rust/op-alloy, rust/alloy-op-evm, rust/alloy-op-hardforks: MIT OR Apache-2.0
+    (the LICENSE-MIT and LICENSE-APACHE files in each folder).
+  - rust/op-revm: MIT, Copyright 2021-2026 draganrakita (rust/op-revm/LICENSE).
+  - The remaining Rust crates come in through Cargo.lock under their own licenses
+    (run `cargo deny list` in rust/ for the full list; rust/deny.toml holds the allowed licenses).
+
+
+4. Solidity libraries  (git submodules in packages/contracts-bedrock/lib)
+------------------------------------------------------------------------
+  Library                   License       Used by the contracts that Mind Chain deploys?
+  openzeppelin-contracts*   MIT           yes (including the validator contracts)
+  solady                    MIT           yes
+  forge-std                 MIT/Apache-2.0  tests and scripts; one file in src imports it
+                                          (libraries/NetworkUpgradeTxns.sol)
+  lib-keccak                MIT           yes, in src/cannon/PreimageOracle.sol (github.com/mwchain/lib-keccak)
+  solmate                   AGPL-3.0 repo license. The files used are MIT (ERC20, ERC721,
+                            FixedPointMathLib) and AGPL-3.0-only (auth/Owned.sol).
+                            Owned.sol is used only by src/periphery/Transactor.sol, which the
+                            chain deploy does not deploy. Do not deploy Transactor without
+                            reading the AGPL-3.0.
+  safe-contracts            LGPL-3.0      used only by src/safe/* (liveness guard and module),
+                                          which the chain deploy does not deploy
+  kontrol-cheatcodes        no license file found in the submodule; tests only. Not checked.
+
+Contracts inside packages/contracts-bedrock/src with their own license header:
+  - src/universal/WETH98.sol: GPL-3.0. It is the base of src/L2/WETH.sol, the WETH predeploy at
+    0x4d43000000000000000000000000000000000006. The deployed bytecode is GPL-3.0 code.
+  - src/vendor/AddressAliasHelper.sol: Apache-2.0.
+  - all other files: MIT (about 152 files).
+
+
+5. Mind Chain's own code
+------------------------
+New code of Mind Chain (for example validators/ and mindchain/) is MIT. Source files carry
+"SPDX-License-Identifier: MIT".
+
+
+6. Commercial use, license texts and Docker images
+--------------------------------------------------
+Every license above allows commercial use, including running Mind Chain as a paid service and
+selling products built on it. The conditions are about notices and source, not about money:
+keep the copyright notices and license texts, and for the LGPL-3.0 parts make the source available
+as described in section 2.
+
+The full GNU license texts are in LICENSES/: LICENSES/LGPL-3.0.txt and LICENSES/GPL-3.0.txt (the
+LGPL-3.0 builds on the GPL-3.0, so both go with the binaries).
+
+The Docker images carry LICENSE, NOTICE and LICENSES/ in /usr/share/licenses/mindchain/:
+  - every image built from ops/docker/op-stack-go/Dockerfile (mc-node, mc-batcher, mc-proposer,
+    mc-challenger, mc-dispute-mon, mc-deployer, cannon and the others);
+  - the validator kit image (validators/validator-kit/Dockerfile), from validators/validator-kit/licenses/,
+    which also holds the Reth and kona license files. That folder is a copy: refresh it when LICENSE,
+    NOTICE or LICENSES/ change.
+The mc-reth image (rust/mc-reth/DockerfileOp) carries Reth's LICENSE-MIT and LICENSE-APACHE.
+
+The validator kit image also contains `cast` from Foundry (github.com/foundry-rs/foundry),
+MIT OR Apache-2.0, Copyright (c) Foundry contributors. It is shipped unchanged as a helper tool.
+
+
+Not checked
+-----------
+  - Upstream source headers were not compared with an upstream checkout; this repository's history was
+    re-created and has no upstream history.
+  - The full list of crates and Go modules that come in through lock files was not reviewed one by one.
+  - Contents of the submodules were read from their license files and the files that are imported,
+    not audited line by line.
+  - This is a technical summary, not legal advice.

@@ -1,0 +1,2 @@
+# Never commit a wallet key or your own settings.
+validator.key.env
