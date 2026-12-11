@@ -120,6 +120,52 @@ Do not just switch the server off while you have open claims.
 4. On the platform: **Withdraw** when it is available. Your stake is locked for 1 day, and also until all
    games up to that time are judged (a week or more).
 
+## Backup
+
+Back up **one thing: your wallet** (its seed phrase or private key). Keep the copy offline (paper or a
+password manager), never only on the server. **If you lose the wallet, your stake is lost: nobody can
+recover it.**
+
+You do not need to back up anything else. `validator.env` is just your two Sepolia links, and the chain
+data downloads again by itself (the first sync, see above). Never back up `validator.key.env` into this
+repo, a chat or a shared drive.
+
+## Move to another server
+
+The rule: **never run two validators with the same wallet at the same time.** They would fight over the
+same wallet: duplicate claims (each locks a bond) and failed transactions.
+
+1. **New server:** follow "Set it up" steps 2 to 4, but start with `./start.sh --sync-only`. This runs only
+   the node, so nothing touches your wallet yet. Wait until `./status.sh` says `OK: in sync with Ethereum`.
+2. **Old server:** `docker compose stop mc-proposer mc-challenger`.
+3. **New server:** `./start.sh`. It runs the checks and starts the proposer and challenger.
+4. **Old server:** when the new one works, `docker compose down -v` and delete `validator.key.env`.
+
+The gap between steps 2 and 3 is only a few minutes. A short pause is safe: a dispute gives each side 3.5
+days to answer. Do not leave both servers off for longer than a few hours.
+
+If your server dies, do the same on a new server from your wallet backup, as fast as you can.
+
+## Pause or reboot
+
+- After a reboot the programs start again by themselves. If you stopped them yourself
+  (`docker compose stop` or `down`), start them with `./start.sh`.
+- Keep the clock of the server correct (most servers do this automatically).
+- Short downtime (minutes to a few hours) is fine. Long downtime means missed claims and, if someone
+  challenges one of your claims, a lost game.
+
+## Stop for good
+
+1. Follow "Leaving safely" until the stake is withdrawn.
+2. `docker compose down -v` stops the programs and **deletes the chain data**. (Without `-v` the data stays,
+   so you can start again later.)
+3. Delete `validator.key.env`, move any NILA or Sepolia ETH left in the wallet, and cancel your Sepolia plan.
+
+## If the team starts a new testnet
+
+A new testnet means a new chain: the old data is useless. Run `docker compose down -v`, then `git pull`,
+then `./start.sh`. The team will announce this.
+
 ## Good to know
 
 - **Your wallet key lives on your server.** Anyone who steals it can act as your validator. Use a wallet
@@ -140,4 +186,7 @@ Do not just switch the server off while you have open claims.
 | `FAIL ... Sepolia ETH` | Send more Sepolia ETH to your wallet. |
 | `Create validator.key.env first` | Do step 4. |
 | `still has YOUR-... placeholders` | Do step 3 and step 4. |
+| The server was rebooted | The programs restart by themselves. If not: `./start.sh`. |
+| The disk is full | Everything stops. Free space or use a bigger disk, then `./start.sh`. |
+| Your Sepolia plan ran out of requests | The node falls behind. Upgrade the plan or change the links in `validator.env`, then `docker compose up -d --force-recreate`. |
 | `permission denied` for docker | Run the `usermod` command in "Before you start", then log out and in. |

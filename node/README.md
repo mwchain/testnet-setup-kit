@@ -78,6 +78,17 @@ open port 8545 in your firewall, and put a rate limiter in front of it.
 
 Your data is kept when you stop it.
 
+## Backup, moving and stopping
+
+- **Backup:** there is nothing to back up. A node has no wallet and no key. If the server is lost, set up a
+  new one with the steps above and let it sync again.
+- **Move to another server:** just do the steps above on the new server. Then stop the old one.
+- **Stop:** `docker compose down` keeps the chain data, so you can start again later with `./start.sh`.
+  `docker compose down -v` also **deletes the chain data** (use it when you are finished for good).
+- **After a reboot** the node starts again by itself. If you stopped it yourself, run `./start.sh`.
+- **If the team starts a new testnet,** the old data is useless: `docker compose down -v`, `git pull`,
+  `./start.sh`. The team will announce this.
+
 ## Good to know
 
 - **It is not an archive node.** It keeps only the most recent state (about the last 5 hours), so the
@@ -93,4 +104,6 @@ Your data is kept when you stop it.
 | `still has the placeholder value` | You did not finish step 2. Edit `node.env` again. |
 | `WAIT: still syncing` for many hours | Check your Sepolia provider plan limits. Run `docker compose logs --tail 50 mc-node`. |
 | `The node does not answer yet` | Wait 5 minutes after starting. Still nothing: `docker compose logs --tail 50`. |
+| The disk is full | The node stops. Free space or use a bigger disk, then `./start.sh`. |
+| Your Sepolia plan ran out of requests | The node falls behind. Upgrade the plan or change the links in `node.env`, then `docker compose up -d --force-recreate`. |
 | `permission denied` for docker | Run the `usermod` command from "Before you start", then log out and in. |
