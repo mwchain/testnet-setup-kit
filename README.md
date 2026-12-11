@@ -1,6 +1,6 @@
 # NILA community kits
 
-Run a node or a validator of the NILA test network (chain 2727) on your own server. Every step is a command to copy and paste.
+Run a node or a validator of the NILA test network (chain 2727) on your own Linux server. Every step is a command to copy and paste.
 
 ## Which one do I want?
 

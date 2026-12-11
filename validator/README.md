@@ -22,7 +22,7 @@ Just want to read the chain? Use the [node](../node) instead. It needs no money 
 
 ## Before you start
 
-1. **A Linux server:** 8 CPU cores, 32 GB memory, 200 GB fast disk. It must be a 64-bit Intel/AMD machine (x86_64). Tested on Ubuntu 22.04; other common Linux systems (Debian, Fedora and similar) should work too. ARM servers, including Apple chips, are not supported.
+1. **A Linux server:** 8 CPU cores, 32 GB memory, 200 GB fast disk. It must be a 64-bit Intel/AMD machine (x86_64). Tested on Ubuntu 22.04; other common Linux systems (Debian, Fedora and similar) should work too. Windows and Mac computers, and ARM servers (including Apple chips), are not supported.
 2. **Docker.** Check with `docker --version`. If it is missing, run:
    ```
    curl -fsSL https://get.docker.com | sh
