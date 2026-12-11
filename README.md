@@ -1,6 +1,6 @@
-# NILA community kits
+# MindChain community kits
 
-Run a node or a validator of the NILA test network (chain 2727) on your own Linux server. Every step is a command to copy and paste.
+Run a node or a validator of the MindChain test network (chain 2727) on your own Linux server. Every step is a command to copy and paste.
 
 ## Which one do I want?
 
@@ -26,7 +26,7 @@ Then open the folder you want (`node` or `validator`) and follow the README insi
 | **NILA** | The coin of this chain. It pays for transactions. |
 | **Node** | A program that keeps a copy of the chain and checks every block. |
 | **RPC URL** | A web link (`https://...`) that apps use to talk to a node. It is a link, not a wallet address. |
-| **Sepolia** | Ethereum's test network. NILA chain saves its data there. |
+| **Sepolia** | Ethereum's test network. MindChain saves its data there. |
 | **Validator** | A node with a stake that watches the chain and earns NILA for honest work. |
 | **Docker** | A free tool that runs the programs for you, so you install nothing else. |
 

@@ -9,8 +9,8 @@ COPY health-check.sh /usr/local/bin/health-check
 # Licenses and third-party notices (MIT, LGPL-3.0, GPL-3.0 and others, see NOTICE).
 COPY licenses/ /usr/share/licenses/mindchain/
 RUN chmod +x /usr/local/bin/* \
- && useradd --create-home --uid 10001 nila \
+ && useradd --create-home --uid 10001 mindchain \
  && mkdir -p /data/shared /data/reth /data/node /data/challenger \
- && chown -R nila /data
-USER nila
+ && chown -R mindchain /data
+USER mindchain
 ENTRYPOINT ["/usr/local/bin/entrypoint"]

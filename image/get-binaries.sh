@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 TAG=$(cat RELEASE)
-BASE="${NILA_RELEASE_URL:-https://github.com/mwchain/testnet-setup-kit/releases/download/$TAG}"
+BASE="${MINDCHAIN_RELEASE_URL:-https://github.com/mwchain/testnet-setup-kit/releases/download/$TAG}"
 mkdir -p bin && cd bin
 
 # Tries 3 times. Gives up on a connection that does nothing for 30 seconds, so it never hangs.

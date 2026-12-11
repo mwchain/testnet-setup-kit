@@ -41,7 +41,8 @@ case "$svc" in
       --rpc.addr=0.0.0.0 --rpc.port=8547 --safedb.path=/data/node/safedb
       --metrics.enabled --metrics.port=7300
       --p2p.listen.ip=0.0.0.0 --p2p.listen.tcp=9222 --p2p.listen.udp=9222
-      --p2p.priv.path=/data/node/p2p_node_key.txt --p2p.no-discovery)
+      --p2p.priv.path=/data/node/p2p_node_key.txt --p2p.no-discovery
+      --p2p.discovery.path=/data/node/discovery_db --p2p.peerstore.path=/data/node/peerstore_db)
     [ "${L1_BEACON_IGNORE:-false}" = true ] && args+=(--l1.beacon.ignore)   # local test L1 (anvil) only
     [ -n "${P2P_STATIC_PEERS:-}" ] && args+=(--p2p.static="$P2P_STATIC_PEERS")
     [ -n "${P2P_ADVERTISE_IP:-}" ] && args+=(--p2p.advertise.ip="$P2P_ADVERTISE_IP")

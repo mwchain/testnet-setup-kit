@@ -1,6 +1,6 @@
-# Run a NILA node
+# Run a MindChain node
 
-This gives you your own copy of the NILA test chain and your own RPC address. You need no wallet, no
+This gives you your own copy of the MindChain test chain and your own RPC address. You need no wallet, no
 money and no key. Your node checks every block itself, so you do not have to trust anyone.
 
 **Time needed:** about 15 minutes to set up. The first sync then runs by itself. How long it takes depends on how old the chain is: about 3 to 4 hours for every day the chain has existed (measured with a normal provider; a faster Sepolia plan helps). Until the sync is finished your node is behind the chain, so do not use it yet.
@@ -58,7 +58,7 @@ Your RPC address is `http://127.0.0.1:8545`. To add it to MetaMask:
 
 | Field | Value |
 |---|---|
-| Network name | NILA Testnet (my node) |
+| Network name | MindChain Testnet (my node) |
 | RPC URL | http://127.0.0.1:8545 |
 | Chain ID | 2727 |
 | Currency symbol | NILA |

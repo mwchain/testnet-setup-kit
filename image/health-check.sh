@@ -23,9 +23,9 @@ curl -s -m 10 -X POST -H 'content-type: application/json' \
   && ok "Sepolia RPC has the debug API" || bad "Your Sepolia RPC has no debug API (debug_getRawHeader). The challenger needs it: use a plan that includes it"
 curl -sf -m 10 "$L1_BEACON_URL/eth/v1/node/version" >/dev/null && ok "Beacon URL answers" || bad "L1_BEACON_URL does not answer"
 
-# NILA chain
+# MindChain
 id=$(cast chain-id --rpc-url "$RPC" 2>/dev/null || true)
-[ "$id" = "$L2_CHAIN_ID" ] && ok "NILA chain RPC answers" || bad "NILA chain RPC does not answer (got '${id:-nothing}')"
+[ "$id" = "$L2_CHAIN_ID" ] && ok "MindChain RPC answers" || bad "MindChain RPC does not answer (got '${id:-nothing}')"
 [ -s /chain/prestate.bin.gz ] && ok "Fault-proof file present" || bad "chain/prestate.bin.gz is missing: download the whole folder"
 if [ -n "${P2P_STATIC_PEERS:-}" ]; then
   host=$(echo "$P2P_STATIC_PEERS" | cut -d/ -f3); port=$(echo "$P2P_STATIC_PEERS" | cut -d/ -f5)

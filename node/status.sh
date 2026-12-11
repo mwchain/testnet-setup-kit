@@ -1,17 +1,8 @@
 #!/usr/bin/env bash
 # Shows if your node runs and is synced. Needs only Docker (it asks the containers).
 cd "$(dirname "$0")" || exit 1
-rpc() { docker compose exec -T "$1" curl -s -m 5 -X POST -H 'content-type: application/json' \
-  --data "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"$3\",\"params\":[]}" "http://127.0.0.1:$2"; }
 docker compose ps --format 'table {{.Service}}\t{{.State}}\t{{.Status}}'
 echo
-S=$(rpc mc-node 8547 optimism_syncStatus | docker compose exec -T mc-node jq -c .result 2>/dev/null)
-if [ -z "$S" ] || [ "$S" = null ]; then echo "The node does not answer yet (it can take a few minutes after start)."; exit 0; fi
-echo "$S" | docker compose exec -T mc-node jq '{latest_block: .unsafe_l2.number, confirmed_on_ethereum: .safe_l2.number, ethereum_blocks_behind: (if .head_l1.number > 0 then (.head_l1.number - .current_l1.number) else null end)}'
-# GAP = how many Ethereum blocks the node still has to read (empty until it has seen Ethereum).
-GAP=$(echo "$S" | docker compose exec -T mc-node jq 'if .head_l1.number > 0 then .head_l1.number - .current_l1.number else empty end')
-LATEST=$(echo "$S" | docker compose exec -T mc-node jq '.unsafe_l2.number')
-if [ -z "$GAP" ]; then echo "WAIT: starting up, the node has not seen Ethereum yet"
-elif [ "$GAP" -ge 10 ]; then echo "WAIT: still syncing ($GAP Ethereum blocks behind). The first sync takes a while."
-elif [ "${LATEST:-0}" -gt 0 ]; then echo "OK: in sync with Ethereum"
-else echo "WAIT: almost there, the node is still loading the chain"; fi
+# The Ethereum block mc-node has read up to, from its recent log (empty if it has not logged one yet).
+L1_READ=$(docker compose logs --no-log-prefix --tail 300 mc-node 2>/dev/null | grep -oE 'origin=0x[0-9a-f]{64}:[0-9]+' | tail -1 | cut -d: -f2)
+docker compose exec -T -e L1_READ="$L1_READ" mc-reth bash -s < ../image/sync-status.sh
