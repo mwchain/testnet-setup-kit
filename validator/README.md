@@ -69,21 +69,17 @@ nano validator.key.env
 Replace `0xYOUR-VALIDATOR-PRIVATE-KEY` with your wallet's private key. **Never share this file, never
 upload it, never paste it in a chat, never type it on the website.**
 
-**5. Download the programs and check everything.**
+**5. Start.**
 ```
-./install.sh
-./check.sh
+./start.sh
 ```
-`./install.sh` downloads the validator programs (a few hundred MB) from the GitHub release of this repo,
-checks that they are unchanged, and builds your validator. Then `./check.sh` tests your setup.
-Every line must start with `OK`. A `FAIL` line says what to fix. Run it again after fixing.
+This one command does everything: it downloads the validator programs (a few hundred MB) from the GitHub
+release of this repo, checks that they are unchanged, builds your validator on this machine, tests your
+setup, and starts only if every check says `OK`. It needs a few minutes the first time.
 
-**6. Start.**
-```
-docker compose up -d
-```
+If a line says `FAIL`, it tells you what to fix. Fix it and run `./start.sh` again.
 
-**7. Watch it sync.**
+**6. Watch it sync.**
 ```
 ./status.sh
 ```
@@ -98,8 +94,8 @@ are on the platform.
 | See if it works | `./status.sh` |
 | Check my settings again | `./check.sh` |
 | Stop it | `docker compose down` |
-| Start it again | `docker compose up -d` |
-| Update to the newest version | `git pull && ./install.sh && docker compose up -d` |
+| Start it again | `./start.sh` |
+| Update to the newest version | `git pull && ./start.sh` |
 
 Stake, rewards, penalties, leaving and withdrawing are all on the platform.
 
