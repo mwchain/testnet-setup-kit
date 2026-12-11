@@ -189,4 +189,5 @@ then `./start.sh`. The team will announce this.
 | The server was rebooted | The programs restart by themselves. If not: `./start.sh`. |
 | The disk is full | Everything stops. Free space or use a bigger disk, then `./start.sh`. |
 | Your Sepolia plan ran out of requests | The node falls behind. Upgrade the plan or change the links in `validator.env`, then `docker compose up -d --force-recreate`. |
+| `genesis hash in the storage does not match` in `docker compose logs mc-reth` | This server still has data from an older chain. Run `docker compose down -v`, then `./start.sh`. |
 | `permission denied` for docker | Run the `usermod` command in "Before you start", then log out and in. |

@@ -106,4 +106,5 @@ Your data is kept when you stop it.
 | `The node does not answer yet` | Wait 5 minutes after starting. Still nothing: `docker compose logs --tail 50`. |
 | The disk is full | The node stops. Free space or use a bigger disk, then `./start.sh`. |
 | Your Sepolia plan ran out of requests | The node falls behind. Upgrade the plan or change the links in `node.env`, then `docker compose up -d --force-recreate`. |
+| `genesis hash in the storage does not match` in `docker compose logs mc-reth` | This server still has data from an older chain. Run `docker compose down -v`, then `./start.sh`. |
 | `permission denied` for docker | Run the `usermod` command from "Before you start", then log out and in. |
