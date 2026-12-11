@@ -46,6 +46,6 @@ Then open the folder you want (`node` or `validator`) and follow the README insi
 - `node/` the node kit.
 - `validator/` the validator kit.
 - `chain/` the chain files both kits read. Do not edit them.
-- `image/` how the team builds the Docker image. You can ignore it.
+- `image/` the Docker recipe and the download script the two kits use. You can ignore it.
 
 No private keys are stored here. Your own `validator.key.env` file is ignored by git: never commit it.

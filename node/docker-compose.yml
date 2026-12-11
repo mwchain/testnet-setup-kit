@@ -2,7 +2,7 @@
 name: nila-node
 
 x-service: &service
-  image: ${KIT_IMAGE}
+  image: nila-node:local
   restart: unless-stopped
   env_file: [node.env]
   stop_grace_period: 2m
@@ -13,6 +13,7 @@ x-service: &service
 services:
   mc-reth:
     <<: *service
+    build: ../image
     command: ["reth"]
     volumes: ["../chain:/chain:ro", "shared:/data/shared", "reth-data:/data/reth"]
     # Only the RPC is published. Your node dials out to the network, so no P2P port is needed.

@@ -36,11 +36,13 @@ nano node.env
 Replace `https://YOUR-SEPOLIA-RPC-URL` with your RPC URL link, and `https://YOUR-SEPOLIA-BEACON-URL` with your
 Beacon URL link. Save: press `Ctrl+O`, `Enter`, then `Ctrl+X`. Change nothing else.
 
-**3. Start.**
+**3. Download the programs and start.**
 ```
-docker compose pull
+./install.sh
 docker compose up -d
 ```
+`./install.sh` downloads the node programs (about 180 MB) from the GitHub release of this repo, checks that
+they are unchanged, and builds your node. It needs a few minutes.
 
 **4. Check on it.**
 ```
@@ -72,7 +74,7 @@ open port 8545 in your firewall, and put a rate limiter in front of it.
 | See the log | `docker compose logs --tail 50` |
 | Stop it | `docker compose down` |
 | Start it again | `docker compose up -d` |
-| Update to the newest version | `docker compose pull && docker compose up -d` |
+| Update to the newest version | `git pull && ./install.sh && docker compose up -d` |
 
 Your data is kept when you stop it.
 

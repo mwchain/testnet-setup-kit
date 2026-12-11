@@ -1,4 +1,4 @@
-# The one image both the node and the validator use. Built by build.sh from the team's binaries.
+# One image for both the node and the validator. It is built on your machine from the programs downloaded from the GitHub release.
 FROM debian:bookworm-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl jq \

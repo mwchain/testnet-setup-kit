@@ -3,7 +3,7 @@
 name: nila-validator
 
 x-service: &service
-  image: ${KIT_IMAGE}
+  image: nila-validator:local
   restart: unless-stopped
   env_file: [validator.env]
   stop_grace_period: 2m
@@ -14,6 +14,7 @@ x-service: &service
 services:
   mc-reth:
     <<: *service
+    build: ../image
     command: ["reth"]
     volumes: ["../chain:/chain:ro", "shared:/data/shared", "reth-data:/data/reth"]
     # Only the RPC is published. Your node dials out to the network, so no P2P port is needed.

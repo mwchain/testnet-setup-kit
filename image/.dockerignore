@@ -1,0 +1,3 @@
+bin/SHA256SUMS
+bin/*.part
+release-files/
